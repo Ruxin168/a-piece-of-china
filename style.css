@@ -1,0 +1,56 @@
+:root{--paper:#f6f1e7;--ink:#27231e;--red:#95372a;--line:#cfc4b2;--serif:"Songti SC","Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.82 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.wrap{max-width:1220px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:70px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:10px;font:1.12rem Georgia,serif}
+.mark{background:var(--red);color:white;display:grid;place-items:center;line-height:1;width:36px;height:36px;border:3px double var(--paper);flex:none}
+.links{display:flex;flex-wrap:wrap;gap:clamp(10px,3vw,26px)}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(22px,6vw,80px);padding-block:clamp(35px,6vw,80px)}
+figure{margin:0}
+.hero img{display:block;width:100%;aspect-ratio:1.37;object-fit:cover}
+figcaption{font-size:.875rem;margin-top:8px;color:#62584b}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.24;margin:0}
+h1{font-size:clamp(3.35rem,8vw,7.15rem);letter-spacing:.04em}
+h2{font-size:clamp(2rem,4vw,3.55rem)}
+h3{font-size:1.45rem}
+.label{color:var(--red);letter-spacing:.15em;font-size:.88rem;margin:0 0 12px}
+.lead{max-width:39ch;margin:18px 0 25px}
+.button{background:var(--red);color:white;padding:10px 20px;display:inline-block;text-decoration:none}
+.button:hover{background:#76261d}
+.section{padding-block:clamp(42px,6vw,76px)}
+.intro{max-width:68ch}
+.stones{background:#eae1d2}
+.stone-grid,.methods,.impressions{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,4vw,38px)}
+.stone-grid article,.methods article{border-top:1px solid var(--line);padding-top:16px}
+.stone-grid{margin-top:30px}
+.origin{font-size:.88rem;color:#615344;margin:6px 0}
+.stone-grid article p:last-child,.methods article p:last-child{margin-bottom:0}
+.impressions{margin-block:24px 34px}
+.impression{display:flex;align-items:center;gap:18px;background:#fffaf0;padding:16px}
+.seal{width:72px;height:72px;display:grid;place-items:center;border:3px solid var(--red);color:var(--red);font:2.55rem var(--serif);flex:none}
+.intaglio{background:var(--red);color:var(--paper)}
+.impression p{margin:3px 0}
+.process{background:#272722;color:var(--paper)}
+.process .label{color:#efb3a5}
+.process ol{margin:25px 0 0;padding-left:1.6em;max-width:77ch}
+.process li{border-top:1px solid #625d50;padding:15px 0 13px 10px}
+.process li::marker{color:#efb3a5}
+.process li p{margin:2px 0}
+.sources{padding-block:25px}
+.sources summary{cursor:pointer}
+.sources ul{padding-left:1.4em}
+footer{border-top:1px solid var(--line);padding-block:20px}
+@media(max-width:670px){.hero,.stone-grid,.methods,.impressions{grid-template-columns:1fr}
+nav{align-items:flex-start;padding-block:12px;flex-direction:column}
+.hero img{aspect-ratio:1.5}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+}
+
