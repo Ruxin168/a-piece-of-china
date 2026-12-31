@@ -1,113 +1,165 @@
-const chapters = document.querySelectorAll('.chapter');
-const navigation = document.querySelectorAll('nav a');
-const languageButtons = document.querySelectorAll('[data-lang]');
-const printButtons = document.querySelectorAll('[data-print]');
-const description = document.getElementById('print-description');
-const preferenceKey = 'apieceofchina.language';
-const languages = ['zh', 'en', 'fr'];
-let language = 'zh';
+'use strict';
 
-// Keep the original text so switching back to Chinese restores the edited HTML.
-const fields = [];
-for (const name of ['i18n', 'alt', 'aria-label', 'content']) {
-  for (const element of document.querySelectorAll('[data-' + name + ']')) {
-    const key = element.getAttribute('data-' + name);
-    translations[key].zh = name === 'i18n' ? element.textContent : element.getAttribute(name);
-    fields.push({ element, name, key });
-  }
-}
+const $ = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const chapters = all('main article');
+const preference = 'apieceofchina.language';
+const valid = lang => ['en', 'fr', 'zh'].includes(lang);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let lang;
+let active;
+let group = [];
+let position = 0;
+const viewer = $('#viewer');
+const tr = key => translations[key][lang];
 
 function initialLanguage() {
-  const requested = new URL(location.href).searchParams.get('lang');
-  if (languages.includes(requested)) return requested;
+  const request = new URL(location.href).searchParams.get('lang');
+  if (valid(request)) return request;
   try {
-    const saved = localStorage.getItem(preferenceKey);
-    if (languages.includes(saved)) return saved;
-  } catch {
-    // Offline previews and some private browsers disable storage.
-  }
-  return 'zh';
+    const saved = localStorage.getItem(preference);
+    if (valid(saved)) return saved;
+  } catch { /* Local previews may block storage. */ }
+  return 'en';
 }
 
 function updateTitle() {
-  document.title = document.querySelector('nav [aria-current]').textContent + ' · A Piece of China';
-}
-
-function updatePrint() {
-  const selected = document.querySelector('[data-print][aria-pressed="true"]');
-  const key = selected.dataset.print === 'white' ? 'whiteExplanation' : 'redExplanation';
-  description.textContent = translations[key][language];
+  document.title = (active === 'overview' && lang === 'en' ? 'Chinese Seal Carving' : tr(active)) + ' · A Piece of China';
 }
 
 function setLanguage(code) {
-  language = code;
-  document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
-  for (const { element, name, key } of fields) {
-    const value = translations[key][code];
-    if (name === 'i18n') element.textContent = value;
-    else element.setAttribute(name, value);
-  }
-  for (const button of languageButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.lang === code));
-  }
-  const unesco = document.querySelector('[data-i18n="unesco"]');
-  unesco.href = code === 'fr'
-    ? 'https://ich.unesco.org/fr/RL/l-art-de-la-gravure-de-sceaux-chinois-00217'
-    : 'https://ich.unesco.org/en/RL/art-of-chinese-seal-engraving-00217';
-  updatePrint();
-  updateTitle();
-}
-
-for (const button of languageButtons) {
-  button.addEventListener('click', () => {
-    setLanguage(button.dataset.lang);
-    try {
-      localStorage.setItem(preferenceKey, language);
-    } catch {
-      // The selected language still works for the current page.
-    }
-    if (location.protocol === 'https:' || location.protocol === 'http:') {
-      const url = new URL(location.href);
-      url.searchParams.set('lang', language);
-      history.replaceState(null, '', url);
-    }
-  });
-}
-
-function showChapter() {
-  const target = document.getElementById(location.hash.slice(1));
-  const chapter = target?.closest('.chapter') || chapters[0];
-  for (const section of chapters) {
-    section.hidden = section !== chapter;
-  }
-  for (const link of navigation) {
-    if (link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-  updateTitle();
-  if (target && target !== chapter && chapter.contains(target)) {
-    target.scrollIntoView();
-  } else {
-    window.scrollTo(0, 0);
+  lang = code;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  all('[data-lang]').forEach(button => button.setAttribute('aria-pressed', button.dataset.lang === lang));
+  all('[data-text]').forEach(el => { el.textContent = tr(el.dataset.text); });
+  all('[data-alt]').forEach(el => { el.alt = tr(el.dataset.alt); });
+  all('[data-label]').forEach(el => el.setAttribute('aria-label', tr(el.dataset.label)));
+  $('meta[name=description]').content = tr('meta');
+  if (active) {
+    updateTitle();
+    updateMotion();
   }
 }
 
-window.addEventListener('hashchange', showChapter);
-window.addEventListener('popstate', () => setLanguage(initialLanguage()));
-setLanguage(initialLanguage());
-showChapter();
-
-for (const button of printButtons) {
-  button.addEventListener('click', () => {
-    for (const option of printButtons) {
-      option.setAttribute('aria-pressed', String(option === button));
-    }
-    updatePrint();
-  });
-}
-
-const glossary = document.getElementById('glossary');
-document.getElementById('open-glossary').addEventListener('click', () => {
-  glossary.showModal();
-  glossary.scrollTop = 0;
+all('[data-lang]').forEach(button => button.onclick = () => {
+  setLanguage(button.dataset.lang);
+  try { localStorage.setItem(preference, lang); } catch { /* Optional preference */ }
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', lang);
+    try { history.replaceState(null, '', url); } catch { /* file URLs */ }
+  }
 });
+
+function updateMotion() {
+  all('.motion').forEach(box => {
+    const img = box.querySelector('img');
+    const running = active === 'technique' && box.dataset.play === 'true';
+    const suffix = lang === 'zh' ? '' : '-' + lang;
+    const url = 'motion/' + img.dataset.gif + suffix + (running ? '.gif' : '.webp');
+    if (running || active === 'technique' || img.hasAttribute('src')) {
+      if (img.getAttribute('src') !== url) img.src = url;
+    }
+    const play = box.querySelector('.play');
+    play.textContent = (running ? '■  ' : '▶  ') + tr(running ? 'pause' : 'play');
+    play.setAttribute('aria-label', play.textContent + ' · ' + img.alt);
+  });
+}
+function motionPreference() {
+  all('.motion').forEach(box => { box.dataset.play = String(!reduced.matches); });
+  updateMotion();
+}
+all('.motion').forEach(box => {
+  box.querySelector('.play').onclick = () => {
+    box.dataset.play = String(box.dataset.play !== 'true');
+    updateMotion();
+  };
+});
+reduced.addEventListener?.('change', motionPreference);
+
+function route() {
+  const hash = location.hash.slice(1);
+  if (active && (hash === 'main' || hash === 'top')) {
+    window.scrollTo(0, 0);
+    if (hash === 'main') $('main').focus();
+    return;
+  }
+  const node = document.getElementById(hash);
+  active = node?.closest('article')?.id || 'overview';
+  chapters.forEach(article => { article.hidden = article.id !== active; });
+  all('nav a').forEach(a => {
+    if (a.hash === '#' + active) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  updateTitle();
+  updateMotion();
+  if (node && node.id !== active && node.closest('article')) node.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+all('[data-print]').forEach(button => button.onclick = () => {
+  all('[data-print]').forEach(b => {
+    b.setAttribute('aria-pressed', b === button);
+    $('[data-text="' + b.dataset.print + '"]').hidden = b !== button;
+  });
+});
+
+all('[data-open]').forEach(button => button.onclick = () => {
+  const dialog = document.getElementById(button.dataset.open);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+});
+all('dialog').forEach(dialog => {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target === dialog) dialog.close();
+  };
+});
+
+function displayImage(index) {
+  position = (index + group.length) % group.length;
+  const source = group[position];
+  const image = viewer.querySelector('img');
+  image.src = source.src;
+  image.alt = source.alt;
+  viewer.querySelector('output').textContent = (position + 1) + '  /  ' + group.length;
+}
+all('.zoom').forEach(button => button.onclick = () => {
+  group = Array.from(button.closest('article').querySelectorAll('.zoom img'));
+  displayImage(group.indexOf(button.querySelector('img')));
+  viewer.showModal();
+});
+viewer.querySelector('.prev').onclick = () => displayImage(position - 1);
+viewer.querySelector('.after').onclick = () => displayImage(position + 1);
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowLeft') displayImage(position - 1);
+  if (event.key === 'ArrowRight') displayImage(position + 1);
+};
+let touch;
+viewer.ontouchstart = event => { touch = event.touches.length === 1 ? event.touches[0].clientX : null; };
+viewer.ontouchend = event => {
+  if (touch === null || event.touches.length) return;
+  const delta = event.changedTouches[0].clientX - touch;
+  if (Math.abs(delta) > 60) displayImage(position - Math.sign(delta));
+};
+
+// The top and skip links keep the chapter's address intact.
+all('a[href="#top"],a[href="#main"]').forEach(link => {
+  link.onclick = event => {
+    event.preventDefault();
+    window.scrollTo(0, 0);
+    if (link.hash === '#main') $('main').focus({preventScroll:true});
+    else $('header .brand').focus({preventScroll:true});
+  };
+});
+all('nav a,.brand').forEach(link => {
+  link.onclick = event => {
+    if (link.hash === location.hash) {
+      event.preventDefault();
+      window.scrollTo(0, 0);
+    }
+  };
+});
+window.addEventListener('hashchange', route);
+setLanguage(initialLanguage());
+motionPreference();
+route();

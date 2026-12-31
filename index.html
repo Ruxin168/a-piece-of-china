@@ -1,187 +1,441 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf7ef">
-  <meta name="description" content="从朱文和白文读懂中国篆刻，学习刻印的六个步骤，认识四大印石，跟随巴黎「石语」展览欣赏青田石雕。" data-content="metadata">
-  <title>篆刻概述 · A Piece of China</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="translations.js" defer></script>
-  <script defer src="guide.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese Seal Carving · A Piece of China</title>
+<meta name="description" content="An illustrated guide to Chinese seal carving, from the first cut to Qingtian sculpture.">
+<meta name="theme-color" content="#faf8f2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="translations.js?v=3"></script>
+<script defer src="guide.js?v=3"></script>
 </head>
 <body>
-  <header>
-    <div class="wrap masthead">
-      <a href="#overview" class="brand"><span class="mark" aria-hidden="true">印</span>A Piece of China</a>
-      <nav aria-label="篆刻知识栏目" data-aria-label="navLabel">
-        <a href="#overview" aria-current="page" data-i18n="introNav">篆刻概述</a>
-        <a href="#technique" data-i18n="processNav">步骤与技法</a>
-        <a href="#stones" data-i18n="materialsNav">篆刻用石</a>
-        <a href="#sculpture" data-i18n="sculptureNav">石雕艺术</a>
-      </nav>
-      <div class="utilities">
-        <button id="open-glossary" aria-haspopup="dialog"><span class="book" aria-hidden="true"></span><span data-i18n="glossaryNav">术语表</span></button>
-        <div class="languages" role="group" aria-label="选择语言" data-aria-label="languages">
-          <button type="button" lang="zh-Hans" data-lang="zh" aria-pressed="true">中文</button>
-          <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-          <button type="button" lang="fr" data-lang="fr" aria-label="Français" aria-pressed="false">FR</button>
-        </div>
-      </div>
-    </div>
-  </header>
-  <main>
-    <article id="overview" class="chapter">
-      <div class="hero">
-        <img src="images/seal.webp" alt="横置的青绿色狮钮石印，印面留有朱砂色印泥，纸上有一方印蜕" fetchpriority="high" data-alt="sealAlt">
-        <div class="wrap">
-          <div class="hero-copy">
-            <p class="eyebrow" data-i18n="artKicker">Chinese Seal Carving</p>
-            <h1 data-i18n="title">篆刻之美</h1>
-            <p class="lead" data-i18n="introduction">一方印石，一把刻刀。篆刻家把字的疏密、线条的轻重，都刻进方寸之间。</p>
-            <a class="action" href="#impression" data-i18n="explore">读懂一方印</a>
-          </div>
-        </div>
-      </div>
-      <div id="impression" class="wrap section pair">
-        <div>
-          <p class="kicker" data-i18n="imprintKicker">The impression</p>
-          <h2 data-i18n="reading">从一枚印蜕看篆刻</h2>
-          <p data-i18n="redMark">在书画的落款旁，常能看到一小块朱红。它是印章蘸上印泥、按在纸上留下的印迹，叫作「印蜕」。</p>
-          <p data-i18n="design">篆刻把书法、章法和刀法结合在一起。写字时选择字形，布局时安排疏密，下刀时决定哪一部分留在纸上。</p>
-        </div>
-        <div class="compare">
-          <div class="prints" role="group" aria-label="选择朱文或白文，比较同一个印字" data-aria-label="printsLabel">
-            <button type="button" aria-pressed="true" data-print="red"><span class="imprint" aria-hidden="true">印</span><span data-i18n="redLabel">朱文</span></button>
-            <button type="button" aria-pressed="false" data-print="white"><span class="imprint reverse" aria-hidden="true">印</span><span data-i18n="whiteLabel">白文</span></button>
-          </div>
-          <p id="print-description" aria-live="polite" data-i18n="redExplanation">朱文留字，刻去字外的石面。凸起的笔画蘸上印泥，纸上留下红字。</p>
-        </div>
-      </div>
-      <div class="tint">
-        <section class="wrap section">
-          <p class="kicker" data-i18n="personalKicker">A personal mark</p>
-          <h2 data-i18n="painting">印章为什么会出现在书画上？</h2>
-          <p class="measure" data-i18n="history">古人用印章表明身份、取信于人。在一幅画上，印章还可以留下作者的心意，甚至记录作品在不同藏家之间的流转。</p>
-          <div class="columns">
-            <section><h3 data-i18n="nameTitle">姓名印</h3><p data-i18n="nameText">常钤在落款处。读完作者写下的名字，再看印里的篆字，试着找出同一个姓。</p></section>
-            <section><h3 data-i18n="leisureTitle">闲章</h3><p data-i18n="leisureText">可以刻一句诗、一句自勉的话。落在画面的一角，有时也能让大片留白有了呼应。</p></section>
-            <section><h3 data-i18n="collectorsTitle">鉴藏印</h3><p data-i18n="collectorsText">藏家或鉴赏者留下的印记。不同年代的印章出现在同一幅画上，给后人留下作品流传的线索。</p></section>
-          </div>
-          <a class="reference" href="https://ich.unesco.org/en/RL/art-of-chinese-seal-engraving-00217" data-i18n="unesco">延伸阅读 · 联合国教科文组织「中国篆刻艺术」</a>
-        </section>
-      </div>
-      <div class="wrap next"><a href="#technique" data-i18n="nextProcess">继续阅读 · 步骤与技法</a></div>
-    </article>
+<a class="skip" href="#main"><span data-text="skip">Skip to content</span></a>
+<header><div class="wrap bar"><a class="brand" href="#overview"><span class="mark" aria-hidden="true">印</span>A Piece of China</a>
+<nav><a href="#overview" aria-current="page"><span data-text="overview">Overview</span></a>
+<a href="#technique"><span data-text="technique">Techniques</span></a>
+<a href="#stones"><span data-text="stones">Seal stones</span></a>
+<a href="#sculpture"><span data-text="sculpture">Sculpture</span></a></nav>
 
-    <article class="chapter" id="technique" hidden>
-      <div class="wrap section pair">
-        <div>
-          <p class="kicker" data-i18n="toolsKicker">Tools &amp; Techniques</p>
-          <h1 data-i18n="toolsTitle">步骤与技法</h1>
-          <p data-i18n="toolsIntro">第一次练习，可以选一个笔画清楚的字。先在纸上决定哪些地方印红、哪些地方留白，再把图稿反过来刻到石面上。</p>
-          <h3 data-i18n="kitTitle">案头的工具</h3>
-          <p data-i18n="kitText">用水砂纸磨平印面，用铅笔和薄纸设计印稿。刻时用印床固定石料，手指避开刀口前方。最后备好软刷、印泥和试印纸。</p>
-        </div>
-        <figure><img src="atelier.webp" alt="印泥、刻刀、印石和印蜕示意图" data-alt="toolsAlt"></figure>
-      </div>
-      <div class="tint">
-        <section class="wrap section pair align-top">
-          <div><p class="kicker" data-i18n="processKicker">The process</p><h2 data-i18n="stepsTitle">六步刻一方印</h2><p data-i18n="stepsIntro">从准备石料到落印，每一步都可以回到纸上检查效果。</p></div>
-          <div class="steps">
-            <details open><summary data-i18n="polishTitle">一　选石与磨面</summary><p data-i18n="polishText">选一块没有明显裂纹的练习石。把水砂纸铺在平板上，沾水后轻轻磨动石面。擦干观察，磨痕均匀、四角都能接触平板即可。</p></details>
-            <details><summary data-i18n="draftTitle">二　设计印稿</summary><p data-i18n="draftText">照印石大小描出边框，试写几种布局。把最终印出的红色部分涂实，看看字与边框之间是否留出了合适的空隙。</p></details>
-            <details><summary data-i18n="transferTitle">三　反字上石</summary><p data-i18n="transferText">把画好印稿的薄纸翻过来，从背面看清反字，再照着描到石面上。用镜子检查石面，镜中应当能正读。</p></details>
-            <details><summary data-i18n="carveTitle">四　沿线奏刀</summary><p data-i18n="carveText">固定好印石。刻白文时沿笔画刻出凹槽。刻朱文时先在笔画外侧勾出轮廓，再逐渐清去字外的石料。先浅刻，转弯时停刀，调整石头的方向。</p></details>
-            <details><summary data-i18n="proofTitle">五　试印与修整</summary><p data-i18n="proofText">用软刷清去石屑，薄蘸印泥试印。若白文中间有红点，先检查是否有石屑或印泥堵在凹槽里，再决定是否补刀。</p></details>
-            <details><summary data-i18n="stampTitle">六　正式钤印</summary><p data-i18n="stampText">轻拍印泥，让印面均匀着色。对准位置，垂直按稳后直提，避免左右滑动。等印迹干透，再将这张印蜕收进印谱。</p></details>
-          </div>
-        </section>
-      </div>
-      <section class="wrap section">
-        <p class="kicker" data-i18n="cutsKicker">Knife work</p>
-        <h2 data-i18n="cutsTitle">冲刀与切刀</h2>
-        <p class="measure" data-i18n="cutsIntro">试着用两种方法各刻一条短直线。观察纸上的线边，一条连续向前，另一条能看出细小的停顿。</p>
-        <div class="columns two">
-          <section><h3 data-i18n="pushTitle">冲刀</h3><p data-i18n="pushText">刀角入石后，沿着线条连续向前推进。先试一段短直线，体会推力和深浅的关系。行刀稳定时，线条比较连贯。</p></section>
-          <section><h3 data-i18n="chopTitle">切刀</h3><p data-i18n="chopText">刀锋短促切入，提起后稍向前移，下一刀与上一刀相接。刻短笔画和转角时，能逐段调整方向，线边常有起伏。</p></section>
-        </div>
-      </section>
-      <div class="wrap next"><a href="#stones" data-i18n="nextMaterials">继续阅读 · 篆刻用石</a></div>
-    </article>
+<div class="tools"><button data-open="glossary" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span data-text="glossary">Glossary</span></button>
 
-    <article class="chapter" id="stones" hidden>
-      <section class="wrap section">
-        <p class="kicker" data-i18n="stonesKicker">Seal stones</p>
-        <h1 data-i18n="stonesTitle">篆刻用石</h1>
-        <p class="measure" data-i18n="stonesIntro">青田石、寿山石、昌化石和巴林石并称中国四大名石。它们以产地得名，每一类都有丰富的颜色和纹理，单凭颜色很难判断产地。</p>
-        <figure class="specimens">
-          <img src="images/stones.webp" alt="四方练习石的色纹示意，从左至右呈青绿、蜜黄、灰红和粉白色" data-alt="stonesAlt">
-          <figcaption data-i18n="samples">色纹示意 · 青绿、蜜黄、灰底红斑、粉白色带</figcaption>
-        </figure>
-        <div class="columns two materials">
-          <section><p class="origin" data-i18n="qingtianOrigin">浙江 · 青田</p><h2 data-i18n="qingtianTitle">青田石</h2><p data-i18n="qingtianText">可见青绿、米黄、灰白等色。取一块质地细腻、软硬适中的普通青田石，试刻短直线，很容易体会刀角入石的深浅。</p></section>
-          <section><p class="origin" data-i18n="shoushanOrigin">福建 · 福州</p><h2 data-i18n="shoushanTitle">寿山石</h2><p data-i18n="shoushanText">色泽从白到黄、红都有，有些石头上几种颜色自然相接。著名的田黄就属于寿山石。练习时可选石质均匀的普通印材。</p></section>
-          <section><p class="origin" data-i18n="changhuaOrigin">浙江 · 杭州临安</p><h2 data-i18n="changhuaTitle">昌化石</h2><p data-i18n="changhuaText">昌化鸡血石以鲜艳的红色斑块闻名。观察一块石头时，可以转动它，看看一面的红斑在相邻石面上如何延续。</p></section>
-          <section><p class="origin" data-i18n="balinOrigin">内蒙古 · 赤峰巴林右旗</p><h2 data-i18n="balinTitle">巴林石</h2><p data-i18n="balinText">有冻石、福黄石、彩石和鸡血石等品种。有些色带像山峦或云气，适合从几个方向观察纹理，再决定哪一面朝前。</p></section>
-        </div>
-      </section>
-      <div class="tint"><section class="wrap section"><h2 data-i18n="chooseTitle">第一块练习石怎么挑？</h2>
-        <p class="measure" data-i18n="chooseText">先看石面有无贯穿的裂纹，边角是否完整。条件允许时，在边角轻试一刀，感受阻力是否均匀。对于初学者，能稳定地刻出一条线，比颜色是否稀有更重要。</p>
-        <a class="reference" href="https://mzj.sh.gov.cn/lnb-lyxx/20221216/1b70a7940b6d440596c980c6f76fcb4f.html" data-i18n="stonesSource">延伸阅读 · 青田石与四大名石</a>
-      </section></div>
-      <div class="wrap next"><a href="#sculpture" data-i18n="nextSculpture">继续阅读 · 石雕艺术</a></div>
-    </article>
+<div class="langs"><button data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+<button data-lang="fr" lang="fr" aria-pressed="false" aria-label="Français">FR</button>
+<button data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+</div>
+</div>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<article id="overview">
+<section class="hero"><div class="wrap">
+<img src="images/sculpture/04.jpg" fetchpriority="high" data-alt="heroAlt" alt="Six stone seals with carved animal knobs">
+<div class="copy">
+<p class="kicker" data-text="heroK">Zhuànkè   /   篆刻</p>
 
-    <article class="chapter" id="sculpture" hidden>
-      <div class="wrap section pair">
-        <div>
-          <p class="kicker" data-i18n="sculptureKicker">Qingtian stone sculpture</p>
-          <h1 data-i18n="sculptureTitle">青田石雕</h1>
-          <p data-i18n="sculptureIntro">把一方印翻过来，刻字的一端是印面，另一端有时会雕成一头卧狮，称为印钮。从这头小狮子出发，就能走进立体的石雕世界。</p>
-          <h2 class="small" data-i18n="plumTitle">石上如何开出梅花？</h2>
-          <p data-i18n="plumText">看这件花鸟示意图。先顺着下方青灰色的石料往上看，浅色部分成了花瓣，顶部一抹暖黄恰好落在鸟身上。雕刻者把色彩的交界变成了景物的分界。</p>
-        </div>
-        <figure class="bird"><img src="images/bird.webp" alt="花鸟雕刻示意，黄色小鸟栖在浅色梅花枝上，下方是青灰色山石" data-alt="birdAlt"><figcaption data-i18n="birdCaption">花鸟题材石雕 · AI 创作示意图</figcaption></figure>
-      </div>
-      <div class="tint"><section class="wrap section">
-        <p class="kicker" data-i18n="lookingKicker">Looking closely</p><h2 data-i18n="lookTitle">赏石雕，先看三处</h2>
-        <div class="columns">
-          <section><h3 data-i18n="shapeTitle">相石 · 看形</h3><p data-i18n="shapeText">想象石料还没有下刀时的样子。原石的高低起伏、裂隙和转折，会影响主景放在哪里。</p></section>
-          <section><h3 data-i18n="colourTitle">俏色 · 看色</h3><p data-i18n="colourText">找出两种颜色交接的地方。匠人顺着色层安排花瓣、羽毛和枝干，利用天然的色差区分远近。</p></section>
-          <section><h3 data-i18n="openworkTitle">镂雕 · 看空</h3><p data-i18n="openworkText">看枝叶之间透光的地方。匠人掏去局部石料，留下相连的枝条，前后的层次也随之显现。</p></section>
-        </div>
-        <a class="reference" href="https://www.ihchina.cn/project_details/14010/" data-i18n="sculptureSource">技艺资料 · 中国非物质文化遗产网「青田石雕」</a>
-      </section></div>
-      <section class="wrap section exhibition">
-        <p class="kicker" lang="fr" data-i18n="exhibitionKicker">La Voix de la pierre</p>
-        <h2 data-i18n="showTitle">「石语」青田石雕艺术展</h2>
-        <p class="origin" data-i18n="dates">巴黎中国文化中心　·　2026 年 12 月 2 日至 10 日</p>
-        <p class="measure" data-i18n="showIntro">这场展览把原石、石雕和篆刻放在一起。翻看展览图集时，可以带着下面三个问题，试着从作品的题目读回石料本身。</p>
-        <dl class="works">
-          <div><dt><strong data-i18n="springTitle">《逢春》</strong><span data-i18n="springArtist">倪东方</span></dt><dd data-i18n="springQuestion">哪一处细节最先让你感到了春意？再看看它周围的石色，是什么把它衬托出来？</dd></div>
-          <div><dt><strong data-i18n="iceTitle">《冰下红梅》</strong><span data-i18n="iceArtist">林如奎</span></dt><dd data-i18n="iceQuestion">如果只看石头的颜色和透光感，你会把哪里看作冰，哪里看作花？</dd></div>
-          <div><dt><strong data-i18n="snowTitle">《独钓寒江雪》</strong><span data-i18n="snowArtist">叶建海</span></dt><dd data-i18n="snowQuestion">想象诗中的江面和远山。哪些地方需要细刻，哪些地方留出整片石面就足够了？</dd></div>
-        </dl>
-        <div class="links"><a class="action" href="https://www.ccc-paris.org/evenement/exposition-de-sculptures-sur-pierre-de-qingtian/" data-i18n="galleryLink">查看官方展览图集</a>
-          <a href="https://www.zgqt.zj.cn/qxjj/qxjj/202612/t20261207_8073687.shtml" data-i18n="sourceLink">参展作品与作者出处</a></div>
-      </section>
-      <div class="wrap next"><a href="#overview" data-i18n="returnHome">回到篆刻概述</a></div>
-    </article>
-  </main>
-  <footer><div class="wrap"><span>A Piece of China</span><small data-i18n="disclosure">本站配图为 AI 示意图，展品实景请见官方图集。</small></div></footer>
-  <dialog aria-labelledby="glossary-title" id="glossary">
-    <div class="dialog-header"><h2 id="glossary-title" data-i18n="glossaryTitle">篆刻术语表</h2><form method="dialog"><button autofocus data-i18n="close">关闭</button></form></div>
-    <dl>
-      <dt data-i18n="faceTerm">印面</dt><dd data-i18n="faceDefinition">印章底部接触纸张、刻有文字或图案的一面。</dd>
-      <dt data-i18n="knobTerm">印钮</dt><dd data-i18n="knobDefinition">印章顶部便于抓握或穿系的部分，也可雕成兽形等造型。</dd>
-      <dt data-i18n="compositionTerm">章法</dt><dd data-i18n="compositionDefinition">印面中文字、边框和空白的安排。</dd>
-      <dt data-i18n="printTerm">朱文与白文</dt><dd data-i18n="printDefinition">以朱色印泥钤在白纸上，朱文字红，白文字白。</dd>
-      <dt data-i18n="stampingTerm">钤印</dt><dd data-i18n="stampingDefinition">把印面蘸上印泥，按在纸上留下印迹的过程。</dd>
-      <dt data-i18n="impressionTerm">印蜕</dt><dd data-i18n="impressionDefinition">印章在纸上留下的印迹。</dd>
-      <dt data-i18n="inscriptionTerm">边款</dt><dd data-i18n="inscriptionDefinition">刻在印章侧面的题记，可记作者、时间和创作缘由。</dd>
-      <dt data-i18n="colourTerm">俏色</dt><dd data-i18n="colourDefinition">利用石材天然的颜色差异来塑造形象的手法。</dd>
-    </dl>
-  </dialog>
-</body>
-</html>
+<h1 data-text="hero">The Art of Chinese Seal Carving</h1>
+<p class="lead" data-text="intro">A name, a line of poetry, a wish. Discover how a few strokes cut into stone leave their mark on paper.</p>
+
+<a href="#impression" class="cta"><span data-text="read">Read a seal</span><span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</section>
+
+<section class="wrap section pair" id="impression"><div>
+<p class="kicker" data-text="printK">01   /   The impression</p>
+
+<h2 data-text="printH">Reading red and white</h2>
+
+<p data-text="printP">Look beside the signature on a Chinese painting. The small red mark is an impression, or yìntuì. The carver shapes the characters, balances the spaces between them and cuts the design in reverse so it reads correctly on paper.</p>
+
+<p data-text="mix">A single seal can even combine red and white characters. Look at the strokes themselves to tell which is which.</p>
+
+</div>
+<div class="compare"><div class="prints">
+<button data-print="red" aria-pressed="true"><span class="imprint" aria-hidden="true">印</span><span data-text="label0">Red characters</span></button>
+
+<button data-print="white" aria-pressed="false"><span class="imprint" aria-hidden="true">印</span><span data-text="label1">White characters</span></button>
+
+</div>
+<div aria-live="polite"><p data-text="red">Zhūwén · The strokes stand proud of the stone. They pick up the red paste and print red on white paper.</p>
+
+<p hidden data-text="white">Báiwén · The strokes are cut into the stone. Only the surrounding surface takes the paste, leaving white strokes in a field of red.</p>
+</div>
+</div>
+</section>
+
+<div class="wash"><section class="wrap section"><div class="history"><div><p class="kicker" data-text="timeK">02   /   History</p>
+<h2 data-text="timeH">From authority to art</h2>
+</div>
+<ol>
+<li><h3 data-text="period0">Before 221 BCE</h3>
+<p data-text="era0">Early seals carried the names of individuals or offices. A distinctive impression could identify who had sealed a parcel.</p>
+</li>
+
+<li><h3 data-text="period1">Qin &amp; Han</h3>
+<p data-text="era1">Official seals reflected a hierarchy of ranks. The dense, evenly spaced characters of Han seals still serve as models for carvers.</p>
+</li>
+
+<li><h3 data-text="period2">Tang to Yuan</h3>
+<p data-text="era2">As seals appeared more often on paintings and calligraphy, the marks of artists and collectors began to share the same sheet.</p>
+</li>
+
+<li><h3 data-text="period3">Ming &amp; Qing</h3>
+<p data-text="era3">Soft stones made it easier for scholars to carve their own designs. The shape of a stroke could now reveal both the writer’s brush and the movement of the blade.</p>
+</li>
+
+<li><h3 data-text="period4">2009</h3>
+<p data-text="era4">UNESCO inscribed the art of Chinese seal engraving on its Representative List of the Intangible Cultural Heritage of Humanity.</p>
+</li>
+
+</ol>
+</div>
+<div class="refs"><a class="source" href="https://ich.unesco.org/en/RL/art-of-chinese-seal-engraving-00217" target="_blank" rel="noopener"><span data-text="ref-unesco">UNESCO</span> ↗</a><a class="source" href="https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000711" target="_blank" rel="noopener"><span data-text="ref-sh">Shanghai Museum</span> ↗</a></div>
+</section>
+</div>
+
+<section class="wrap section"><p class="kicker" data-text="useK">03   /   Uses</p>
+<h2 data-text="useH">Five ways to use a seal</h2>
+
+<div class="uses"><div><figure class="gold"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/history/king.webp" data-alt="useCap0" alt="Gold seal of the Prince of Guangling · Eastern Han"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="useCap0">Gold seal of the Prince of Guangling · Eastern Han</figcaption></figure>
+<h3 data-text="useTitle0">Authority</h3>
+<p data-text="useText0">The title on this gold seal identifies its holder as the Prince of Guangling. The small turtle on top serves as a handle.</p>
+</div>
+
+<div><figure class="clay"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/history/clay.webp" data-alt="useCap1" alt="Clay sealing of the Chancellor of Changsha · Han"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="useCap1">Clay sealing of the Chancellor of Changsha · Han</figcaption></figure>
+<h3 data-text="useTitle1">Sealing documents</h3>
+<p data-text="useText1">A lump of wet clay covered the knot of a tied document. Opening it broke the clay and left a visible trace.</p>
+</div>
+
+<div><figure class="wang"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/history/wang.jpg" data-alt="useCap2" alt="Wang Yuanqi · Landscape, Qing dynasty"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="useCap2">Wang Yuanqi · Landscape, Qing dynasty</figcaption></figure>
+<h3 data-text="useTitle2">Signing a painting</h3>
+<p data-text="useText2">Find the two red squares just below the brush inscription. Their position ties the written name to the painted landscape.</p>
+</div>
+
+<div><figure class="contain"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/history/qianlong.webp" data-alt="useCap3" alt="Qianlong imperial viewing seal"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="useCap3">Qianlong imperial viewing seal</figcaption></figure>
+<h3 data-text="useTitle3">Collecting</h3>
+<p data-text="useText3">The oval inscription records that the Qianlong emperor viewed a work. Such impressions help trace a painting’s journey.</p>
+</div>
+
+<div><figure class="contain"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/history/verse.png" data-alt="useCap4" alt="Verse seal · 買魚沽酒答春晴"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="useCap4">Verse seal · 買魚沽酒答春晴</figcaption></figure>
+<h3 data-text="useTitle4">A private thought</h3>
+<p data-text="useText4">“Buy fish and wine to greet a bright spring day.” Seven characters turn an ordinary pleasure into a miniature poem.</p>
+</div>
+</div>
+
+<aside><h3 data-text="why">Why so many seals on one painting?</h3>
+<p data-text="many">Start with the inscription. Seals near the signature often belong to the artist. Marks along the edges may have been added centuries later by successive collectors. Read the inscriptions before drawing conclusions from position alone.</p>
+</aside>
+
+<a class="source" href="https://hk.art.museum/sc/web/ma/resources/archive/education-resources/resources/vermillion-impressions-chinese-painting-and-calligraphy-seals.html" target="_blank" rel="noopener"><span data-text="ref-hk">Hong Kong Museum of Art</span> ↗</a></section>
+
+<div class="wash"><section class="wrap section"><p class="kicker" data-text="typeK">04   /   Inscriptions</p>
+<h2 data-text="typeH">What does the seal say?</h2>
+
+<div class="duo"><div><h3 data-text="name">Name seals · 名章</h3>
+<p data-text="names">A surname, a given name, a full name or a literary name can identify the maker. A person called Wang An might choose 王 for the family name, 安 for the given name or 王安 for both.</p>
+</div>
+
+<div><h3 data-text="leisure">Leisure seals · 闲章</h3>
+<p data-text="leisureText">Choose a personal reminder such as 不易 (stay true), a wish like 长乐 (lasting joy) or a poetic image like 听雨 (listening to rain). Both name and leisure seals can print in red or white.</p>
+</div>
+</div>
+</section>
+</div>
+
+<div class="wrap next"><a href="#technique"><span data-text="next">Next chapter</span><strong><span data-text="technique">Techniques</span> ↗</strong></a></div>
+</article>
+
+<article hidden id="technique"><div class="wrap chapter"><p class="kicker" data-text="chapter1">Chapter 02</p>
+<h1 data-text="title1">Carving a seal</h1><p class="lead" data-text="lead1">Follow the character 山 (shān, mountain) from the first brushstroke to the final print. To make a red-character seal, keep the strokes intact and carve away the stone around them.</p>
+<a class="jump" href="#cuts"><span data-text="cuts">The push cut and the rocking cut</span> ↓</a>
+</div>
+
+<div class="wrap"><aside class="kit"><h3 data-text="kit">At the worktable</h3>
+<p data-text="tools">A practice stone, wet abrasive paper, a fine brush, thin paper, a seal vise, a carving knife, a soft dusting brush and red seal paste.</p>
+</aside>
+</div>
+
+<section class="wrap section"><p class="kicker" data-text="process">01   /   山 · Shān</p>
+<h2 data-text="six">Six steps to a seal</h2>
+
+<div class="steps"><div><figure class=""><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/steps/01.webp" data-alt="stepAlt0" alt="Polishing a stone beside a water bowl"><span aria-hidden="true">＋</span></button>
+</figure>
+<div class="stepTitle"><b>01</b><h3 data-text="step0">Polish the face</h3>
+</div>
+<p data-text="stepP0">Choose a practice stone without visible cracks. Hold the face flat against a wet whetstone and move it in small circles. Wet sandpaper on a flat board also works. Dry the stone and tilt it towards the light. Check that the marks reach the centre and all four corners.</p>
+</div>
+
+<div><figure class=""><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/steps/02.webp" data-alt="stepAlt1" alt="A brush draws 山 in red inside a square"><span aria-hidden="true">＋</span></button>
+</figure>
+<div class="stepTitle"><b>02</b><h3 data-text="step1">Draw the design</h3>
+</div>
+<p data-text="stepP1">Draw a square the size of the seal. Lengthen the central stroke of 山 and bring the two outer strokes slightly closer together. Compare the spaces between them. The square is only a guide. This seal will have no border.</p>
+</div>
+
+<div><figure class=""><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/steps/03.webp" data-alt="stepAlt2" alt="Copying the reversed character onto the stone"><span aria-hidden="true">＋</span></button>
+</figure>
+<div class="stepTitle"><b>03</b><h3 data-text="step2">Reverse the design</h3>
+</div>
+<p data-text="stepP2">Turn the thin paper over. Copy the reversed strokes onto the stone with a fine brush. Hold it up to a mirror and compare the reflection with the original. 山 is almost symmetrical. For a name, check the order of the characters as well.</p>
+</div>
+
+<div><figure class=""><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/steps/04.webp" data-alt="stepAlt3" alt="Cutting along the outer stroke of 山 in a wooden vise"><span aria-hidden="true">＋</span></button>
+</figure>
+<div class="stepTitle"><b>04</b><h3 data-text="step3">Follow the outline</h3>
+</div>
+<p data-text="stepP3">Secure the stone in a seal vise. Keep your fingers clear of the blade’s path. Make shallow cuts just outside the red strokes, then clear the spaces around and between them. Stop at each corner and rotate the stone. Work the narrow gaps in short sections.</p>
+</div>
+
+<div><figure class=""><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/steps/05.webp" data-alt="stepAlt4" alt="Two red specks on the trial impression"><span aria-hidden="true">＋</span></button>
+</figure>
+<div class="stepTitle"><b>05</b><h3 data-text="step4">Test and refine</h3>
+</div>
+<p data-text="stepP4">Brush away the chips, dab on a little paste and make a proof. Notice the two red dots at the lower right. Clean the face and try again with less paste. If the dots reappear in the same place, look for raised spots on the stone before cutting again.</p>
+</div>
+
+<div><figure class=""><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/steps/06.webp" data-alt="stepAlt5" alt="Lifting the stone to reveal a red 山"><span aria-hidden="true">＋</span></button>
+</figure>
+<div class="stepTitle"><b>06</b><h3 data-text="step5">Make the impression</h3>
+</div>
+<p data-text="stepP5">Tap the face gently on the paste to coat it evenly. Align it over the paper, press straight down and lift it vertically. Once dry, the impression can join an album of seal prints, called a yìnpǔ.</p>
+</div>
+</div>
+
+<p class="note" data-text="ai">The six AI-generated illustrations follow the style of traditional woodblock prints. Designs and impressions are enlarged for clarity.</p>
+</section>
+
+<div class="wash"><section id="cuts" class="wrap section"><p class="kicker" data-text="gesture">02   /   The blade</p>
+<h2 data-text="cuts">The push cut and the rocking cut</h2>
+
+<p class="measure" data-text="cutLead">Both diagrams move from right to left. The long arrow shows the path of the cut and the short arrow shows the current motion. Movements are exaggerated for clarity. Adjust the angle and direction to the stone, the stroke and your grip.</p>
+
+<div class="duo cuts"><div><div class="motion"><button class="zoom" aria-haspopup="dialog"><img width="1080" height="720" data-gif="Chongdao" data-alt="motion0" alt="The hand guides the blade left in one continuous stroke"></button><button class="play"></button>
+</div>
+<h3 data-text="cut0">Push cut · Chōngdāo</h3>
+<p data-text="cutP0">Engage one corner of the blade. Keep the shaft inclined and push steadily along the line. Lift at the very end. Try one side of the central stroke of 山. Go slowly and feel how even pressure keeps the line continuous.</p>
+</div>
+
+<div><div class="motion"><button class="zoom" aria-haspopup="dialog"><img width="1080" height="720" data-gif="Qiedao" data-alt="motion1" alt="The hand rocks the blade on one corner and moves it forward in short cuts"></button><button class="play"></button>
+</div>
+<h3 data-text="cut1">Rocking cut · Qiēdāo</h3>
+<p data-text="cutP1">Hold the shaft more upright. Pivot on one corner and rock the edge down to make a short cut. Lift slightly, move forward and join the next cut to the last. Shorten each cut near an inside corner of 山 and look for the small changes along the edge.</p>
+</div>
+</div>
+
+<aside><h3 data-text="practice">Try both cuts</h3>
+<p data-text="practiceP">Draw two lines of equal length on a practice stone. Push through the first in one motion and cut the other in short sections. Print both. Where can you still see the blade enter and lift?</p>
+</aside>
+
+<a class="source" href="https://www.scfai.edu.cn/jwc/info/1019/1131.htm" target="_blank" rel="noopener"><span data-text="ref-sc">Sichuan Fine Arts Institute</span> ↗</a></section>
+</div>
+
+<div class="wrap next"><a href="#stones"><span data-text="next">Next chapter</span><strong><span data-text="stones">Seal stones</span> ↗</strong></a></div>
+</article>
+<article hidden id="stones"><div class="wrap chapter"><p class="kicker" data-text="chapter2">Chapter 03</p>
+<h1 data-text="title2">Four Chinese seal stones</h1><p class="lead" data-text="lead2">The names of these stones come from the places where they are found. Compare the grain, the changes in colour and the way each carver has used the surface.</p>
+</div>
+<section class="wrap specimens"><div><figure class="stone stone0"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/stones/qingtian.webp" data-alt="specimen0" alt="A plain Qingtian seal blank"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="specimen0">A plain Qingtian seal blank</figcaption></figure>
+<p class="kicker" data-text="from0">Qingtian · Zhejiang</p>
+<h2 data-text="stone0">Qingtian</h2>
+<p data-text="stoneP0">Qingtian stone ranges from greyish white and warm ochre to pale green. Look closely at the dark flecks on this uncarved face. A fine, even piece of ordinary Qingtian is a good starting point for practising straight cuts.</p>
+</div>
+
+<div><figure class="stone stone1"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/stones/shoushan.webp" data-alt="specimen1" alt="Tianhuang seal with the Eight Immortals in relief · Qing"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="specimen1">Tianhuang seal with the Eight Immortals in relief · Qing</figcaption></figure>
+<p class="kicker" data-text="from1">Fuzhou · Fujian</p>
+<h2 data-text="stone1">Shoushan</h2>
+<p data-text="stoneP1">Shoushan stones include white, yellow and red varieties. Tianhuang is one of the most prized. Follow the small figures on this golden seal. Shallow shadows make them stand out from the stone behind them.</p>
+</div>
+
+<div><figure class="stone stone2"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/stones/bloodstone.jpg" data-alt="specimen2" alt="Chicken-blood stone · Late Qing, quarry unspecified"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="specimen2">Chicken-blood stone · Late Qing, quarry unspecified</figcaption></figure>
+<p class="kicker" data-text="from2">Lin’an, Hangzhou · Zhejiang</p>
+<h2 data-text="stone2">Changhua</h2>
+<p data-text="stoneP2">Changhua is known for chicken-blood stone, named for its vivid red markings. Follow the red patches across the darker ground. Balin also produces this variety, so the colour alone cannot tell us where this particular seal was quarried.</p>
+<a class="source" href="https://digitalarchive.npm.gov.tw/Collection/Detail/62614?dep=U" target="_blank" rel="noopener"><span data-text="ref-np">Compare a documented Changhua seal · National Palace Museum</span> ↗</a></div>
+
+<div><figure class="stone stone3"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/stones/balin.webp" data-alt="specimen3" alt="Seal of Xie Zhiliu with a double-gourd knob"><span aria-hidden="true">＋</span></button>
+<figcaption data-text="specimen3">Seal of Xie Zhiliu with a double-gourd knob</figcaption></figure>
+<p class="kicker" data-text="from3">Bairin Right Banner · Inner Mongolia</p>
+<h2 data-text="stone3">Balin</h2>
+<p data-text="stoneP3">Balin stones include translucent varieties, golden yellow stones and richly patterned pieces. Here the soft yellow colour continues from the square body into the rounded gourd. Look for the point where the straight sides begin to curve.</p>
+</div>
+</section>
+
+<div class="wash"><section class="wrap section"><p class="kicker" data-text="tip">At the worktable</p>
+<h2 data-text="choose">Choosing your first stone</h2>
+
+<div class="tips"><div><h3 data-text="tip0">01   /   Shape</h3>
+<p data-text="tipP0">A flat square face gives you a clear boundary for a first design.</p>
+</div>
+
+<div><h3 data-text="tip1">02   /   Grain</h3>
+<p data-text="tipP1">Turn the face towards the light. Look for an even grain without obvious cracks.</p>
+</div>
+
+<div><h3 data-text="tip2">03   /   Purpose</h3>
+<p data-text="tipP2">Start with a modest blank. Try a short line near an edge to feel how the stone responds.</p>
+</div>
+</div>
+</section>
+</div>
+<div class="wrap next"><a href="#sculpture"><span data-text="next">Next chapter</span><strong><span data-text="sculpture">Sculpture</span> ↗</strong></a></div>
+</article>
+<article hidden id="sculpture"><div class="wrap chapter"><p class="kicker" data-text="chapter3">Chapter 04</p>
+<h1 data-text="title3">Qingtian stone carving</h1><p class="lead" data-text="lead3">From the tiny knob of a seal to a lotus leaf spreading across a block of stone, the carver faces the same question. What should stay, and what can be cut away?</p>
+<a class="jump" href="#show"><span data-text="show">Gallery</span> ↓</a>
+</div>
+<section class="wrap works"><div class="work"><figure class=""><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/13.jpg" data-alt="workAlt0" alt="Lotus blossoms and leaves"><span aria-hidden="true">＋</span></button>
+</figure>
+<div><p class="kicker" data-text="workK0">01   /   Qiàosè · Natural colour</p>
+<h2 data-text="work0">Lotus blossoms and leaves</h2>
+<h3 data-text="workP00">Where does the flower end and the leaf begin?</h3>
+
+<p data-text="workP01">Look first at the two orange flowers on the left, then at the pale lotus at the top. Your eye travels around the large grey-green leaf at the centre.</p>
+
+<p data-text="workP02">Follow a vein outwards. The rim curls up beside a pale petal. At the exact point where the stone changes colour, the outline of the petal emerges.</p>
+
+<p data-text="workP03">This is qiàosè. The carver lets a natural change in the colour of the stone draw the boundary between two forms.</p>
+</div>
+</div>
+
+<div class="work"><figure class=""><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/06.jpg" data-alt="workAlt1" alt="Three lions and a sphere"><span aria-hidden="true">＋</span></button>
+</figure>
+<div><p class="kicker" data-text="workK1">02   /   Lòudiāo · Openwork</p>
+<h2 data-text="work1">Three lions and a sphere</h2>
+<h3 data-text="workP10">Why does the sphere seem to float?</h3>
+
+<p data-text="workP11">One lion stretches across the top. Two others reach up from below. Between them hangs a sphere covered in a delicate lattice.</p>
+
+<p data-text="workP12">Look just to the right of the sphere. You can see grey background between the ball and a paw. Lower down, thin arcs span the gaps, linking the upper and lower parts.</p>
+
+<p data-text="workP13">In openwork carving, the artist cuts right through the stone while keeping the forms connected. Imagine filling in the gaps. Would the sphere still look so light?</p>
+</div>
+</div>
+</section>
+<div class="exhibit"><section id="show" class="wrap section"><p class="kicker" data-text="showK">La Voix de la pierre   /   Paris</p>
+<h2 data-text="show">Gallery</h2>
+
+<div class="gallery"><figure class="g04"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/04.jpg" data-alt="gallery04" alt="Six seals with animal knobs"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g05"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/05.jpg" data-alt="gallery05" alt="A group of pale stone seals"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g08"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/08.jpg" data-alt="gallery08" alt="Nine seals with carved scenes"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g03"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/03.jpg" data-alt="gallery03" alt="Green carving rising from a dark base"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g07"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/07.jpg" data-alt="gallery07" alt="Grape clusters and twisting vines"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g09"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/09.jpg" data-alt="gallery09" alt="Bamboo among rocks"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g02"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/02.jpg" data-alt="gallery02" alt="A golden ear of corn and small figures"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g14"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/14.jpg" data-alt="gallery14" alt="Blue and white carved stone"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g10"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/10.jpg" data-alt="gallery10" alt="Amber stone with a pale relief"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g11"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/11.jpg" data-alt="gallery11" alt="Flowers around a hollow in the rock"><span aria-hidden="true">＋</span></button>
+</figure>
+
+<figure class="g12"><button class="zoom" aria-haspopup="dialog"><img loading="lazy" src="images/sculpture/12.jpg" data-alt="gallery12" alt="A dark bird perched on a rock"><span aria-hidden="true">＋</span></button>
+</figure>
+</div>
+
+<p data-text="creditArt">Photography courtesy of the Centre culturel de Chine à Paris · La Voix de la pierre · 2–10 December 2026</p>
+
+<div class="refs"><a class="source" href="https://www.ccc-paris.org/evenement/exposition-de-sculptures-sur-pierre-de-qingtian/" target="_blank" rel="noopener"><span data-text="ref-art">Exhibition photographs</span> ↗</a><a class="source" href="https://www.ihchina.cn/project_details/14010/" target="_blank" rel="noopener"><span data-text="ref-qs">Qingtian stone carving · Chinese Intangible Cultural Heritage</span> ↗</a></div>
+</section>
+</div>
+<div class="wrap next"><a href="#overview"><span data-text="back">Back to the beginning</span><strong><span data-text="overview">Overview</span> ↗</strong></a></div>
+</article>
+</main>
+<footer><div class="wrap"><a class="brand" href="#overview"><span class="mark" aria-hidden="true">印</span>A Piece of China</a><button data-open="credits" aria-haspopup="dialog"><span data-text="credits">Image credits</span></button>
+<a href="#top"><span data-text="top">Back to top</span> ↑</a></div>
+</footer>
+<dialog id="glossary" aria-labelledby="glossary-title"><div class="top"><h2 id="glossary-title" data-text="glossary">Glossary</h2>
+<button class="close" data-label="close" aria-label="Close">×</button>
+</div>
+<div class="inside"><dl><div><dt>篆刻 <i>Zhuànkè</i></dt><dd data-text="term0">The art of combining calligraphy, composition and engraving on a seal.</dd></div>
+
+<div><dt>印面 <i>Yìnmiàn</i></dt><dd data-text="term1">The surface engraved with a reversed design.</dd></div>
+
+<div><dt>印钮 <i>Yìnniǔ</i></dt><dd data-text="term2">The handle on top of a seal, often carved as an animal.</dd></div>
+
+<div><dt>印泥 <i>Yìnní</i></dt><dd data-text="term3">The coloured paste applied to the face of a seal.</dd></div>
+
+<div><dt>钤印 <i>Qiányìn</i></dt><dd data-text="term4">Pressing an inked seal onto paper.</dd></div>
+
+<div><dt>印蜕 <i>Yìntuì</i></dt><dd data-text="term5">The impression left on paper.</dd></div>
+
+<div><dt>朱文 <i>Zhūwén</i></dt><dd data-text="term6">Raised strokes print in red.</dd></div>
+
+<div><dt>白文 <i>Báiwén</i></dt><dd data-text="term7">Incised strokes reveal the white of the paper.</dd></div>
+
+<div><dt>名章 <i>Míngzhāng</i></dt><dd data-text="term8">A seal bearing a personal or literary name.</dd></div>
+
+<div><dt>闲章 <i>Xiánzhāng</i></dt><dd data-text="term9">A seal bearing a wish, a motto or a poetic phrase.</dd></div>
+
+<div><dt>印床 <i>Yìnchuáng</i></dt><dd data-text="term10">A vise that holds the stone during carving.</dd></div>
+
+<div><dt>冲刀 <i>Chōngdāo</i></dt><dd data-text="term11">A continuous push of the blade.</dd></div>
+
+<div><dt>切刀 <i>Qiēdāo</i></dt><dd data-text="term12">A sequence of short, connected rocking cuts.</dd></div>
+
+<div><dt>俏色 <i>Qiàosè</i></dt><dd data-text="term13">Using the stone’s natural colours to shape the design.</dd></div>
+
+<div><dt>镂雕 <i>Lòudiāo</i></dt><dd data-text="term14">Openwork made by cutting through parts of the stone.</dd></div>
+</dl></div>
+</dialog>
+<dialog id="credits" aria-labelledby="credits-title"><div class="top"><h2 id="credits-title" data-text="credits">Image credits</h2>
+<button class="close" data-label="close" aria-label="Close">×</button>
+</div>
+<div class="inside"><p data-text="creditArt">Photography courtesy of the Centre culturel de Chine à Paris · La Voix de la pierre · 2–10 December 2026</p>
+<a href="https://www.ccc-paris.org/evenement/exposition-de-sculptures-sur-pierre-de-qingtian/" target="_blank" rel="noopener">Centre culturel de Chine à Paris ↗</a><p data-text="sources">Cover and sculpture gallery from the exhibition. The two feature headings are descriptive. The six process illustrations were generated with AI. The two animated diagrams are original drawings.</p>
+<ul><li><a href="https://commons.wikimedia.org/wiki/File:%E2%80%9C%E5%B9%BF%E9%99%B5%E7%8E%8B%E7%8E%BA%E2%80%9D%E9%87%91%E5%8D%B0.JPG" target="_blank" rel="noopener" data-text="useCap0">Gold seal of the Prince of Guangling · Eastern Han</a><br>Davidzdh · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+
+<li><a href="https://commons.wikimedia.org/wiki/File:%E2%80%9C%E9%95%BF%E6%B2%99%E7%9B%B8%E5%8D%B0%E7%AB%A0%E2%80%9D%E5%B0%81%E6%B3%A5.jpg" target="_blank" rel="noopener" data-text="useCap1">Clay sealing of the Chancellor of Changsha · Han</a><br>三猎 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+
+<li><a href="https://www.metmuseum.org/art/collection/search/41487" target="_blank" rel="noopener" data-text="useCap2">Wang Yuanqi · Landscape, Qing dynasty</a><br>Wang Yuanqi · The Met 1972.278.6 · Public domain</li>
+
+<li><a href="https://commons.wikimedia.org/wiki/File:%E5%8D%B0%E7%AB%A0_%E4%B9%BE%E9%9A%86%E5%BE%A1%E8%A6%BD%E4%B9%8B%E5%AF%B6.jpg" target="_blank" rel="noopener" data-text="useCap3">Qianlong imperial viewing seal</a><br>Wikimedia Commons · Public domain</li>
+
+<li><a href="https://commons.wikimedia.org/wiki/File:Poem_of_chenji.png" target="_blank" rel="noopener" data-text="useCap4">Verse seal · 買魚沽酒答春晴</a><br>Cangjie6 · Public domain</li>
+
+<li><a href="https://commons.wikimedia.org/wiki/File:%E9%9D%92%E7%94%B0%E7%9F%B3.jpg" target="_blank" rel="noopener" data-text="specimen0">A plain Qingtian seal blank</a><br>Ngguls · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+
+<li><a href="https://commons.wikimedia.org/wiki/File:%E6%B5%AE%E9%9B%95%E5%85%AB%E4%BB%99%E4%B8%8A%E5%AF%BF%E5%9B%BE%E5%AF%BF%E5%B1%B1%E7%9F%B3%E5%8D%B005498.jpg" target="_blank" rel="noopener" data-text="specimen1">Tianhuang seal with the Eight Immortals in relief · Qing</a><br>Augusthaiho · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+
+<li><a href="https://commons.wikimedia.org/wiki/File:晚清_雞血石印-Seal_MET_2007_53_Strm1_crop.jpg" target="_blank" rel="noopener" data-text="specimen2">Chicken-blood stone · Late Qing, quarry unspecified</a><br>The Met 2007.53 · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+
+<li><a href="https://commons.wikimedia.org/wiki/File:%E5%AD%9D%E7%A6%B9%E8%AC%9D%E7%A8%9A%E6%9F%B3%E5%8D%B0_%E8%91%AB%E8%98%86%E9%88%95%E5%B7%B4%E6%9E%97%E7%9F%B3-Xie_Zhiliuyin_MET_2005_411_328_O.jpg" target="_blank" rel="noopener" data-text="specimen3">Seal of Xie Zhiliu with a double-gourd knob</a><br>Xiaoyu · The Met 2005.411.328 · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+</ul><p data-text="formats">Some images are resized or converted to WebP. Thumbnails may show details. Original licences apply to the corresponding images.</p>
+<a href="OFL.txt">Ma Shan Zheng · SIL Open Font License</a></div>
+</dialog>
+<dialog id="viewer" data-label="view" aria-label="Enlarged image">
+<button class="close" data-label="close" aria-label="Close">×</button>
+
+<button class="prev" data-label="prev" aria-label="Previous image">←</button>
+
+<img alt=""><button class="after" data-label="after" aria-label="Next image">→</button>
+
+<output aria-live="polite"></output>
+</dialog>
+</body></html>
